@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Placed - Spice & Soul</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0F0A06; color: #F5E6D3; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+        .success-container {
+            text-align: center; max-width: 500px; padding: 40px;
+        }
+        .check-circle {
+            width: 100px; height: 100px; border-radius: 50%;
+            border: 3px solid #D4A574; display: flex; align-items: center;
+            justify-content: center; margin: 0 auto 30px;
+            animation: scaleIn 0.5s ease-out;
+        }
+        .check-circle svg {
+            width: 50px; height: 50px; stroke: #D4A574; fill: none;
+            stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+            stroke-dasharray: 100; stroke-dashoffset: 100;
+            animation: drawCheck 0.6s 0.3s ease forwards;
+        }
+        @keyframes scaleIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+
+        .success-container h1 {
+            font-family: 'DM Serif Display', serif; font-size: 2.2rem;
+            background: linear-gradient(135deg, #F5E6D3, #D4A574);
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent; margin-bottom: 15px;
+        }
+        .success-container p {
+            color: rgba(245,230,211,0.5); font-size: 1rem; line-height: 1.7; margin-bottom: 35px;
+        }
+        .home-btn {
+            display: inline-block; padding: 14px 40px; background: #D4A574; color: #0F0A06;
+            text-decoration: none; font-weight: 700; border-radius: 50px; font-size: 0.95rem;
+            transition: all 0.4s;
+        }
+        .home-btn:hover { background: #E8C49A; transform: translateY(-2px); box-shadow: 0 10px 25px rgba(212,165,116,0.25); }
+
+        .brand-mark {
+            position: absolute; bottom: 40px;
+            font-family: 'DM Serif Display', serif; color: rgba(212,165,116,0.15);
+            font-size: 1rem; letter-spacing: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="success-container">
+        <div class="check-circle">
+            <svg viewBox="0 0 50 50"><polyline points="12 25 22 35 38 15"></polyline></svg>
+        </div>
+        <h1>Order Placed!</h1>
+        <p>Thank you for shopping with Spice & Soul. Your order has been received and will be on its way soon. We'll prepare your handcrafted pickles and snacks with love.</p>
+        <a href="{{ url_for('home') }}" class="home-btn">Continue Shopping</a>
+    </div>
+    <div class="brand-mark">SPICE & SOUL</div>
+
+    <script>
+        localStorage.removeItem('cart');
+    </script>
+</body>
+</html>

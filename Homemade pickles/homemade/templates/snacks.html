@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snacks - Spice & Soul</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0F0A06; color: #F5E6D3; }
+        .nav {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 18px 50px; background: rgba(15,10,6,0.85); backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(212,165,116,0.1);
+        }
+        .nav-brand { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: #D4A574; letter-spacing: 2px; text-decoration: none; }
+        .nav-links { display: flex; gap: 8px; align-items: center; list-style: none; }
+        .nav-links a { color: rgba(245,230,211,0.7); text-decoration: none; padding: 8px 16px; font-size: 0.9rem; font-weight: 500; border-radius: 8px; transition: all 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #D4A574; background: rgba(212,165,116,0.08); }
+        .cart-badge { background: #D4A574; color: #0F0A06; font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 10px; margin-left: 4px; }
+        .nav-user { display: flex; align-items: center; gap: 15px; }
+        .nav-user .logout-btn { color: #D4A574; text-decoration: none; font-size: 0.85rem; padding: 6px 16px; border: 1px solid rgba(212,165,116,0.3); border-radius: 20px; transition: all 0.3s; }
+        .nav-user .logout-btn:hover { background: rgba(212,165,116,0.1); }
+
+        .page-header {
+            margin-top: 70px; padding: 60px 20px 30px; text-align: center;
+            background: radial-gradient(ellipse at 50% 80%, rgba(212,165,116,0.06) 0%, transparent 60%);
+        }
+        .page-header h1 {
+            font-family: 'DM Serif Display', serif; font-size: 3rem;
+            background: linear-gradient(135deg, #F5E6D3, #D4A574);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .page-header p { color: rgba(245,230,211,0.4); font-size: 0.95rem; margin-top: 10px; }
+        .divider { width: 60px; height: 2px; background: #D4A574; margin: 15px auto 0; }
+
+        .product-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;
+            max-width: 1300px; margin: 0 auto; padding: 40px 20px 80px;
+        }
+        .product-card {
+            background: rgba(245,230,211,0.03); border: 1px solid rgba(212,165,116,0.1);
+            border-radius: 16px; overflow: hidden; transition: all 0.4s;
+            display: flex; flex-direction: column;
+        }
+        .product-card:hover { border-color: rgba(212,165,116,0.3); transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
+        .product-card img { width: 100%; height: 220px; object-fit: cover; border-bottom: 1px solid rgba(212,165,116,0.1); }
+        .card-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+        .card-body h3 { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: #D4A574; margin-bottom: 8px; }
+        .card-body p { color: rgba(245,230,211,0.5); font-size: 0.85rem; line-height: 1.6; margin-bottom: 15px; flex: 1; }
+        .card-actions { margin-top: auto; }
+        .weight-select {
+            width: 100%; padding: 10px 14px; background: rgba(245,230,211,0.05);
+            border: 1px solid rgba(212,165,116,0.2); border-radius: 10px;
+            color: #F5E6D3; font-size: 0.9rem; font-family: 'Inter', sans-serif;
+            margin-bottom: 12px; outline: none; cursor: pointer; appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23D4A574' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 12px center;
+        }
+        .weight-select option { background: #1a1209; color: #F5E6D3; }
+        .add-btn {
+            width: 100%; padding: 12px; background: #D4A574; color: #0F0A06;
+            border: none; border-radius: 50px; font-size: 0.9rem; font-weight: 700;
+            cursor: pointer; letter-spacing: 0.5px; transition: all 0.4s;
+        }
+        .add-btn:hover { background: #E8C49A; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(212,165,116,0.25); }
+
+        .toast {
+            position: fixed; bottom: 30px; right: 30px; background: #D4A574; color: #0F0A06;
+            padding: 14px 28px; border-radius: 12px; font-weight: 600; font-size: 0.9rem;
+            transform: translateY(100px); opacity: 0; transition: all 0.4s; z-index: 200;
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        footer { padding: 40px 20px; text-align: center; border-top: 1px solid rgba(212,165,116,0.1); }
+        footer .footer-brand { font-family: 'DM Serif Display', serif; color: #D4A574; font-size: 1.3rem; margin-bottom: 10px; }
+        footer p { color: rgba(245,230,211,0.3); font-size: 0.85rem; }
+
+        @media (max-width: 900px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) {
+            .product-grid { grid-template-columns: 1fr; }
+            .nav { padding: 15px 20px; } .nav-links a { padding: 6px 10px; font-size: 0.8rem; }
+            .page-header h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <a href="{{ url_for('home') }}" class="nav-brand">Spice & Soul</a>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('veg_pickles') }}">Veg Pickles</a></li>
+            <li><a href="{{ url_for('non_veg_pickles') }}">Non-Veg</a></li>
+            <li><a href="{{ url_for('snacks') }}" class="active">Snacks</a></li>
+            <li><a href="{{ url_for('cart') }}">Cart <span class="cart-badge" id="cart-count">0</span></a></li>
+        </ul>
+        <div class="nav-user">
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1>Traditional Snacks</h1>
+        <p>Crispy, crunchy, and irresistibly delicious homemade snacks</p>
+        <div class="divider"></div>
+    </div>
+
+    <div class="product-grid">
+        <div class="product-card">
+            <img src="../static/images/Banana1.jpg" alt="Banana Chips">
+            <div class="card-body">
+                <h3>Banana Chips</h3>
+                <p>Crispy and golden, made from fresh ripe bananas and lightly seasoned for a perfect crunch.</p>
+                <div class="card-actions">
+                    <select class="weight-select" id="banana-chips">
+                        <option value='{"weight":250,"price":300}'>250g - &#8377;300</option>
+                        <option value='{"weight":500,"price":600}'>500g - &#8377;600</option>
+                        <option value='{"weight":1000,"price":800}'>1kg - &#8377;800</option>
+                    </select>
+                    <button class="add-btn" onclick="addToCart('Banana Chips','banana-chips','../static/images/Banana1.jpg')">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="../static/images/Aam-Papad.jpg" alt="Aam Papad">
+            <div class="card-body">
+                <h3>Crispy Aam-Papad</h3>
+                <p>Sweet & tangy mango leather, sun-dried to perfection. Kids' favorite summer treat.</p>
+                <div class="card-actions">
+                    <select class="weight-select" id="aam-papad">
+                        <option value='{"weight":250,"price":150}'>250g - &#8377;150</option>
+                        <option value='{"weight":500,"price":300}'>500g - &#8377;300</option>
+                        <option value='{"weight":1000,"price":600}'>1kg - &#8377;600</option>
+                    </select>
+                    <button class="add-btn" onclick="addToCart('Crispy Aam-Papad','aam-papad','../static/images/Aam-Papad.jpg')">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="../static/images/Chekka Pakodi.jpg" alt="Chekka Pakodi">
+            <div class="card-body">
+                <h3>Crispy Chekka Pakodi</h3>
+                <p>Made from spiced gram flour and deep-fried to golden perfection, delivering a crunchy treat.</p>
+                <div class="card-actions">
+                    <select class="weight-select" id="chekka-pakodi">
+                        <option value='{"weight":250,"price":50}'>250g - &#8377;50</option>
+                        <option value='{"weight":500,"price":100}'>500g - &#8377;100</option>
+                        <option value='{"weight":1000,"price":200}'>1kg - &#8377;200</option>
+                    </select>
+                    <button class="add-btn" onclick="addToCart('Crispy Chekka Pakodi','chekka-pakodi','../static/images/Chekka Pakodi.jpg')">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="../static/images/Boondhi Acchu.jpg" alt="Boondhi Acchu">
+            <div class="card-body">
+                <h3>Boondhi Acchu</h3>
+                <p>Light, crispy, and perfectly shaped from gram flour, deep-fried to golden perfection.</p>
+                <div class="card-actions">
+                    <select class="weight-select" id="boondhi-acchu">
+                        <option value='{"weight":250,"price":300}'>250g - &#8377;300</option>
+                        <option value='{"weight":500,"price":600}'>500g - &#8377;600</option>
+                        <option value='{"weight":1000,"price":900}'>1kg - &#8377;900</option>
+                    </select>
+                    <button class="add-btn" onclick="addToCart('Boondhi Acchu','boondhi-acchu','../static/images/Boondhi Acchu.jpg')">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="../static/images/Chekkalu-3.jpg" alt="Chekkalu">
+            <div class="card-body">
+                <h3>Chekkalu</h3>
+                <p>Crispy and flavorful, made from spiced rice flour and deep-fried to golden perfection.</p>
+                <div class="card-actions">
+                    <select class="weight-select" id="chekkalu">
+                        <option value='{"weight":250,"price":350}'>250g - &#8377;350</option>
+                        <option value='{"weight":500,"price":700}'>500g - &#8377;700</option>
+                        <option value='{"weight":1000,"price":1000}'>1kg - &#8377;1000</option>
+                    </select>
+                    <button class="add-btn" onclick="addToCart('Chekkalu','chekkalu','../static/images/Chekkalu-3.jpg')">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="../static/images/ragi.jpg" alt="Ragi Laddu">
+            <div class="card-body">
+                <h3>Ragi Laddu</h3>
+                <p>Nutritious finger millet with jaggery and ghee, offering a wholesome healthy treat.</p>
+                <div class="card-actions">
+                    <select class="weight-select" id="ragi-laddu">
+                        <option value='{"weight":250,"price":350}'>250g - &#8377;350</option>
+                        <option value='{"weight":500,"price":700}'>500g - &#8377;700</option>
+                        <option value='{"weight":1000,"price":1000}'>1kg - &#8377;1000</option>
+                    </select>
+                    <button class="add-btn" onclick="addToCart('Ragi Laddu','ragi-laddu','../static/images/ragi.jpg')">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="../static/images/Dry fruit laddo.jpg" alt="Dry Fruit Laddu">
+            <div class="card-body">
+                <h3>Dry Fruit Laddu</h3>
+                <p>Premium nuts, dates, and natural sweeteners for a healthy energy-boosting treat.</p>
+                <div class="card-actions">
+                    <select class="weight-select" id="dry-fruit-laddu">
+                        <option value='{"weight":250,"price":500}'>250g - &#8377;500</option>
+                        <option value='{"weight":500,"price":1000}'>500g - &#8377;1000</option>
+                        <option value='{"weight":1000,"price":1500}'>1kg - &#8377;1500</option>
+                    </select>
+                    <button class="add-btn" onclick="addToCart('Dry Fruit Laddu','dry-fruit-laddu','../static/images/Dry fruit laddo.jpg')">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="../static/images/Kara-Boondi-4.jpg" alt="Kara Boondi">
+            <div class="card-body">
+                <h3>Kara Boondi</h3>
+                <p>Crispy and spicy gram flour boondi seasoned with aromatic spices for a crunchy snack.</p>
+                <div class="card-actions">
+                    <select class="weight-select" id="kara-boondi">
+                        <option value='{"weight":250,"price":250}'>250g - &#8377;250</option>
+                        <option value='{"weight":500,"price":500}'>500g - &#8377;500</option>
+                        <option value='{"weight":1000,"price":750}'>1kg - &#8377;750</option>
+                    </select>
+                    <button class="add-btn" onclick="addToCart('Kara Boondi','kara-boondi','../static/images/Kara-Boondi-4.jpg')">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="../static/images/gavvalu_sweet.jpg" alt="Gavvalu">
+            <div class="card-body">
+                <h3>Gavvalu</h3>
+                <p>Delightfully crispy and coated in rich sugar syrup, a traditional sweet treat.</p>
+                <div class="card-actions">
+                    <select class="weight-select" id="gavvalu">
+                        <option value='{"weight":250,"price":250}'>250g - &#8377;250</option>
+                        <option value='{"weight":500,"price":500}'>500g - &#8377;500</option>
+                        <option value='{"weight":1000,"price":750}'>1kg - &#8377;750</option>
+                    </select>
+                    <button class="add-btn" onclick="addToCart('Gavvalu','gavvalu','../static/images/gavvalu_sweet.jpg')">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="../static/images/kaju-chikki.jpg" alt="Kaju Chikki">
+            <div class="card-body">
+                <h3>Kaju Chikki</h3>
+                <p>Premium cashews with caramelized jaggery for a perfectly sweet and crunchy treat.</p>
+                <div class="card-actions">
+                    <select class="weight-select" id="kaju-chikki">
+                        <option value='{"weight":250,"price":250}'>250g - &#8377;250</option>
+                        <option value='{"weight":500,"price":500}'>500g - &#8377;500</option>
+                        <option value='{"weight":1000,"price":750}'>1kg - &#8377;750</option>
+                    </select>
+                    <button class="add-btn" onclick="addToCart('Kaju Chikki','kaju-chikki','../static/images/kaju-chikki.jpg')">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="../static/images/peanutchikki_new_2048x.jpg" alt="PeaNut Chikki">
+            <div class="card-body">
+                <h3>PeaNut Chikki</h3>
+                <p>Roasted peanuts and jaggery creating a naturally sweet energy-packed treat.</p>
+                <div class="card-actions">
+                    <select class="weight-select" id="peanut-chikki">
+                        <option value='{"weight":250,"price":250}'>250g - &#8377;250</option>
+                        <option value='{"weight":500,"price":500}'>500g - &#8377;500</option>
+                        <option value='{"weight":1000,"price":750}'>1kg - &#8377;750</option>
+                    </select>
+                    <button class="add-btn" onclick="addToCart('PeaNut Chikki','peanut-chikki','../static/images/peanutchikki_new_2048x.jpg')">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="../static/images/rava-ladoo-featured.jpg" alt="Rava Laddu">
+            <div class="card-body">
+                <h3>Rava Laddu</h3>
+                <p>Soft and aromatic roasted semolina with ghee and cardamom, a melt-in-your-mouth delight.</p>
+                <div class="card-actions">
+                    <select class="weight-select" id="rava-laddu">
+                        <option value='{"weight":250,"price":250}'>250g - &#8377;250</option>
+                        <option value='{"weight":500,"price":500}'>500g - &#8377;500</option>
+                        <option value='{"weight":1000,"price":750}'>1kg - &#8377;750</option>
+                    </select>
+                    <button class="add-btn" onclick="addToCart('Rava Laddu','rava-laddu','../static/images/rava-ladoo-featured.jpg')">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Added to cart!</div>
+
+    <footer>
+        <div class="footer-brand">Spice & Soul</div>
+        <p>&copy; 2026 Spice & Soul. Preserving Traditions, Crafted with Love.</p>
+    </footer>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        function addToCart(name, selectId, image) {
+            const select = document.getElementById(selectId);
+            const { weight, price } = JSON.parse(select.value);
+            const existing = cart.find(i => i.name === name && i.weight === weight + 'g');
+            if (existing) { existing.qty++; } else {
+                cart.push({ id: Date.now(), name, weight: weight + 'g', price, image, qty: 1 });
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            showToast(name + ' added!');
+        }
+
+        function updateCartCount() {
+            document.getElementById('cart-count').textContent = cart.reduce((s, i) => s + i.qty, 0);
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg; t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2000);
+        }
+
+        updateCartCount();
+    </script>
+</body>
+</html>

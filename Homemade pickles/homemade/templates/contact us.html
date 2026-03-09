@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Spice & Soul</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0F0A06; color: #F5E6D3; }
+        .nav {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 18px 50px; background: rgba(15,10,6,0.85); backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(212,165,116,0.1);
+        }
+        .nav-brand { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: #D4A574; letter-spacing: 2px; text-decoration: none; }
+        .nav-links { display: flex; gap: 8px; align-items: center; list-style: none; }
+        .nav-links a { color: rgba(245,230,211,0.7); text-decoration: none; padding: 8px 16px; font-size: 0.9rem; font-weight: 500; border-radius: 8px; transition: all 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #D4A574; background: rgba(212,165,116,0.08); }
+        .nav-user .logout-btn { color: #D4A574; text-decoration: none; font-size: 0.85rem; padding: 6px 16px; border: 1px solid rgba(212,165,116,0.3); border-radius: 20px; transition: all 0.3s; }
+
+        .hero-section {
+            padding: 140px 50px 80px; text-align: center;
+            background: radial-gradient(ellipse at top, rgba(212,165,116,0.06) 0%, transparent 60%);
+        }
+        .hero-section h1 {
+            font-family: 'DM Serif Display', serif; font-size: 3rem;
+            background: linear-gradient(135deg, #F5E6D3, #D4A574);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+        .hero-section .subtitle {
+            color: rgba(245,230,211,0.45); font-size: 1.05rem; max-width: 480px;
+            margin: 0 auto; line-height: 1.7;
+        }
+
+        .contact-layout {
+            max-width: 1000px; margin: 0 auto; padding: 40px 30px 80px;
+            display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px;
+        }
+        .info-side h3 {
+            font-family: 'DM Serif Display', serif; color: #D4A574; font-size: 1.4rem; margin-bottom: 25px;
+        }
+        .info-item {
+            display: flex; align-items: flex-start; gap: 15px; margin-bottom: 25px;
+        }
+        .info-item .icon {
+            width: 44px; height: 44px; border-radius: 12px;
+            background: rgba(212,165,116,0.08); border: 1px solid rgba(212,165,116,0.1);
+            display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        .info-item .label { color: rgba(245,230,211,0.4); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+        .info-item .value { color: #F5E6D3; font-size: 0.95rem; }
+
+        .form-side {
+            background: rgba(245,230,211,0.03); border: 1px solid rgba(212,165,116,0.12);
+            border-radius: 16px; padding: 35px;
+        }
+        .form-side h3 {
+            font-family: 'DM Serif Display', serif; color: #D4A574; font-size: 1.3rem;
+            margin-bottom: 25px; padding-bottom: 15px;
+            border-bottom: 1px solid rgba(212,165,116,0.1);
+        }
+        .form-group { margin-bottom: 18px; }
+        .form-group label {
+            display: block; color: rgba(245,230,211,0.5); font-size: 0.8rem;
+            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 12px 16px; background: rgba(245,230,211,0.06);
+            border: 1px solid rgba(212,165,116,0.15); border-radius: 10px;
+            color: #F5E6D3; font-family: 'Inter', sans-serif; font-size: 0.95rem;
+            outline: none; transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group textarea:focus { border-color: #D4A574; }
+        .form-group textarea { resize: vertical; min-height: 110px; }
+
+        .send-btn {
+            width: 100%; padding: 14px; background: #D4A574; color: #0F0A06;
+            border: none; border-radius: 50px; font-weight: 700; font-size: 0.95rem;
+            cursor: pointer; transition: all 0.4s; margin-top: 5px;
+            font-family: 'Inter', sans-serif;
+        }
+        .send-btn:hover { background: #E8C49A; transform: translateY(-2px); box-shadow: 0 10px 25px rgba(212,165,116,0.25); }
+
+        .toast {
+            position: fixed; bottom: 30px; right: 30px;
+            background: rgba(212,165,116,0.15); border: 1px solid rgba(212,165,116,0.3);
+            backdrop-filter: blur(16px); color: #D4A574; padding: 14px 24px;
+            border-radius: 12px; font-size: 0.9rem; transform: translateX(150%);
+            transition: transform 0.4s; z-index: 200;
+        }
+        .toast.show { transform: translateX(0); }
+
+        footer { margin-top: 0; padding: 40px 20px; text-align: center; border-top: 1px solid rgba(212,165,116,0.1); }
+        footer .footer-brand { font-family: 'DM Serif Display', serif; color: #D4A574; font-size: 1.3rem; margin-bottom: 10px; }
+        footer p { color: rgba(245,230,211,0.3); font-size: 0.85rem; }
+
+        @media (max-width: 768px) {
+            .contact-layout { grid-template-columns: 1fr; }
+            .nav { padding: 15px 20px; }
+            .hero-section { padding: 120px 20px 60px; }
+            .hero-section h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <a href="{{ url_for('home') }}" class="nav-brand">Spice & Soul</a>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('veg_pickles') }}">Veg Pickles</a></li>
+            <li><a href="{{ url_for('non_veg_pickles') }}">Non-Veg</a></li>
+            <li><a href="{{ url_for('snacks') }}">Snacks</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+            <li><a href="{{ url_for('contact') }}" class="active">Contact</a></li>
+        </ul>
+        <div class="nav-user">
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <h1>Get In Touch</h1>
+        <p class="subtitle">Have a question, special request, or bulk order inquiry? We'd love to hear from you.</p>
+    </section>
+
+    <div class="contact-layout">
+        <div class="info-side">
+            <h3>Contact Information</h3>
+            <div class="info-item">
+                <div class="icon">📍</div>
+                <div>
+                    <div class="label">Address</div>
+                    <div class="value">123 Spice Lane, Hyderabad,<br>Telangana 500001</div>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="icon">📞</div>
+                <div>
+                    <div class="label">Phone</div>
+                    <div class="value">+91 98765 43210</div>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="icon">✉️</div>
+                <div>
+                    <div class="label">Email</div>
+                    <div class="value">hello@spiceandsoul.in</div>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="icon">🕐</div>
+                <div>
+                    <div class="label">Hours</div>
+                    <div class="value">Mon - Sat: 9 AM – 7 PM<br>Sunday: Closed</div>
+                </div>
+            </div>
+        </div>
+        <div class="form-side">
+            <h3>Send a Message</h3>
+            <form id="contactForm" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" required placeholder="Full name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" required placeholder="What's this about?">
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea required placeholder="Tell us what's on your mind..."></textarea>
+                </div>
+                <button type="submit" class="send-btn">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Message sent! We'll get back to you soon.</div>
+
+    <footer>
+        <div class="footer-brand">Spice & Soul</div>
+        <p>&copy; 2026 Spice & Soul. Preserving Traditions, Crafted with Love.</p>
+    </footer>
+
+    <script>
+        function handleSubmit(e) {
+            e.preventDefault();
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            e.target.reset();
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+    </script>
+</body>
+</html>

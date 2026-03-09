@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Spice & Soul</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0F0A06; color: #F5E6D3; min-height: 100vh; }
+        .nav {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 18px 50px; background: rgba(15,10,6,0.85); backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(212,165,116,0.1);
+        }
+        .nav-brand { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: #D4A574; letter-spacing: 2px; text-decoration: none; }
+        .nav-links { display: flex; gap: 8px; align-items: center; list-style: none; }
+        .nav-links a { color: rgba(245,230,211,0.7); text-decoration: none; padding: 8px 16px; font-size: 0.9rem; font-weight: 500; border-radius: 8px; transition: all 0.3s; }
+        .nav-links a:hover { color: #D4A574; background: rgba(212,165,116,0.08); }
+
+        .container {
+            max-width: 900px; margin: 100px auto 60px; padding: 0 20px;
+        }
+        .page-title {
+            font-family: 'DM Serif Display', serif; font-size: 2.5rem; text-align: center;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #F5E6D3, #D4A574);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .checkout-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 30px;
+        }
+        .section-card {
+            background: rgba(245,230,211,0.03); border: 1px solid rgba(212,165,116,0.12);
+            border-radius: 16px; padding: 30px;
+        }
+        .section-card h3 {
+            font-family: 'DM Serif Display', serif; color: #D4A574; font-size: 1.3rem;
+            margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid rgba(212,165,116,0.1);
+        }
+        .summary-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 0; border-bottom: 1px solid rgba(212,165,116,0.06);
+            font-size: 0.9rem;
+        }
+        .summary-item .name { color: #F5E6D3; }
+        .summary-item .detail { color: rgba(245,230,211,0.5); font-size: 0.8rem; }
+        .summary-item .price { color: #D4A574; font-weight: 600; }
+        .summary-total {
+            display: flex; justify-content: space-between; margin-top: 15px;
+            padding-top: 12px; border-top: 1px solid rgba(212,165,116,0.15);
+        }
+        .summary-total .label { color: rgba(245,230,211,0.6); font-weight: 600; }
+        .summary-total .amount { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: #D4A574; }
+
+        .form-group { margin-bottom: 18px; }
+        .form-group label {
+            display: block; color: rgba(245,230,211,0.5); font-size: 0.8rem;
+            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 12px 16px; background: rgba(245,230,211,0.06);
+            border: 1px solid rgba(212,165,116,0.15); border-radius: 10px;
+            color: #F5E6D3; font-family: 'Inter', sans-serif; font-size: 0.95rem;
+            outline: none; transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: #D4A574;
+        }
+        .form-group textarea { resize: vertical; min-height: 80px; }
+        .form-group select option { background: #1A120B; color: #F5E6D3; }
+
+        .place-order-btn {
+            width: 100%; padding: 16px; background: #D4A574; color: #0F0A06;
+            border: none; border-radius: 50px; font-weight: 700; font-size: 1rem;
+            cursor: pointer; transition: all 0.4s; margin-top: 10px;
+            font-family: 'Inter', sans-serif;
+        }
+        .place-order-btn:hover { background: #E8C49A; transform: translateY(-2px); box-shadow: 0 10px 25px rgba(212,165,116,0.25); }
+
+        footer { margin-top: 60px; padding: 40px 20px; text-align: center; border-top: 1px solid rgba(212,165,116,0.1); }
+        footer .footer-brand { font-family: 'DM Serif Display', serif; color: #D4A574; font-size: 1.3rem; margin-bottom: 10px; }
+        footer p { color: rgba(245,230,211,0.3); font-size: 0.85rem; }
+
+        @media (max-width: 768px) {
+            .checkout-grid { grid-template-columns: 1fr; }
+            .nav { padding: 15px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <a href="{{ url_for('home') }}" class="nav-brand">Spice & Soul</a>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('cart') }}">Cart</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">Checkout</h1>
+        <form method="POST" action="{{ url_for('checkout') }}" id="checkoutForm">
+            <div class="checkout-grid">
+                <div class="section-card">
+                    <h3>Order Summary</h3>
+                    <div id="order-items"></div>
+                    <div class="summary-total">
+                        <span class="label">Total</span>
+                        <span class="amount" id="order-total">&#8377;0</span>
+                    </div>
+                </div>
+                <div class="section-card">
+                    <h3>Shipping Details</h3>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label>Delivery Address</label>
+                        <textarea name="address" required placeholder="Full delivery address"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" name="phone" required placeholder="10-digit mobile number" pattern="[0-9]{10}">
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Method</label>
+                        <select name="payment_method" required>
+                            <option value="cod">Cash on Delivery</option>
+                            <option value="upi">UPI</option>
+                            <option value="card">Credit / Debit Card</option>
+                        </select>
+                    </div>
+                    <input type="hidden" name="cart_data" id="cart_data">
+                    <input type="hidden" name="total_amount" id="total_amount">
+                    <button type="submit" class="place-order-btn">Place Order</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <footer>
+        <div class="footer-brand">Spice & Soul</div>
+        <p>&copy; 2026 Spice & Soul. Preserving Traditions, Crafted with Love.</p>
+    </footer>
+
+    <script>
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        function renderSummary() {
+            const container = document.getElementById('order-items');
+            let total = 0, html = '';
+            cart.forEach(item => {
+                const sub = item.price * item.qty;
+                total += sub;
+                html += `<div class="summary-item">
+                    <div><div class="name">${item.name} × ${item.qty}</div><div class="detail">${item.weight}</div></div>
+                    <div class="price">&#8377;${sub}</div>
+                </div>`;
+            });
+            container.innerHTML = html;
+            document.getElementById('order-total').innerHTML = '&#8377;' + total;
+            document.getElementById('cart_data').value = JSON.stringify(cart);
+            document.getElementById('total_amount').value = total;
+        }
+
+        renderSummary();
+
+        document.getElementById('checkoutForm').addEventListener('submit', function() {
+            localStorage.removeItem('cart');
+        });
+    </script>
+</body>
+</html>

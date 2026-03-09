@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spice & Soul - Homemade Pickles & Snacks</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0F0A06;
+            color: #F5E6D3;
+            overflow-x: hidden;
+        }
+        .topbar {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 50px;
+            background: transparent;
+            transition: background 0.4s;
+        }
+        .topbar.scrolled { background: rgba(15,10,6,0.95); backdrop-filter: blur(12px); }
+        .brand-name {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.6rem; color: #D4A574;
+            letter-spacing: 2px;
+        }
+        .topbar-links a {
+            color: #F5E6D3; text-decoration: none; margin-left: 30px;
+            font-weight: 500; font-size: 0.95rem; letter-spacing: 0.5px;
+            position: relative; transition: color 0.3s;
+        }
+        .topbar-links a::after {
+            content: ''; position: absolute; bottom: -4px; left: 0; width: 0;
+            height: 2px; background: #D4A574; transition: width 0.3s;
+        }
+        .topbar-links a:hover { color: #D4A574; }
+        .topbar-links a:hover::after { width: 100%; }
+
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; position: relative;
+            background: radial-gradient(ellipse at 30% 50%, rgba(212,165,116,0.08) 0%, transparent 60%),
+                        radial-gradient(ellipse at 70% 80%, rgba(232,115,42,0.05) 0%, transparent 50%);
+        }
+        .hero::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4A574' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .hero-inner { position: relative; z-index: 1; max-width: 700px; padding: 0 20px; }
+        .hero-badge {
+            display: inline-block; padding: 8px 20px; border: 1px solid rgba(212,165,116,0.3);
+            border-radius: 30px; font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase;
+            color: #D4A574; margin-bottom: 30px;
+        }
+        .hero h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 4.5rem; line-height: 1.1; margin-bottom: 25px;
+            background: linear-gradient(135deg, #F5E6D3, #D4A574);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.15rem; color: rgba(245,230,211,0.6); line-height: 1.7;
+            margin-bottom: 45px; max-width: 500px; margin-left: auto; margin-right: auto;
+        }
+        .hero-cta {
+            display: inline-block; padding: 16px 45px; background: #D4A574; color: #0F0A06;
+            text-decoration: none; font-weight: 700; font-size: 0.95rem; letter-spacing: 1px;
+            border-radius: 50px; transition: all 0.4s;
+        }
+        .hero-cta:hover { background: #E8C49A; transform: translateY(-3px); box-shadow: 0 15px 40px rgba(212,165,116,0.25); }
+        .scroll-hint {
+            position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
+            color: rgba(245,230,211,0.3); font-size: 0.75rem; letter-spacing: 2px;
+        }
+        .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, rgba(212,165,116,0.4), transparent); animation: scrollDown 2s infinite; }
+        @keyframes scrollDown { 0%,100% { opacity: 0.3; transform: scaleY(0.6); } 50% { opacity: 1; transform: scaleY(1); } }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .topbar { padding: 15px 20px; }
+            .topbar-links a { margin-left: 15px; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar" id="topbar">
+        <div class="brand-name">Spice & Soul</div>
+        <div class="topbar-links">
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('signup') }}">Register</a>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-badge">Handcrafted Since Generations</div>
+            <h1>Taste the Tradition</h1>
+            <p>Authentic homemade pickles and snacks crafted with heritage recipes, pure ingredients, and a whole lot of soul.</p>
+            <a href="{{ url_for('login') }}" class="hero-cta">Explore Our Store</a>
+        </div>
+        <div class="scroll-hint">
+            <div class="scroll-line"></div>
+            SCROLL
+        </div>
+    </section>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            document.getElementById('topbar').classList.toggle('scrolled', window.scrollY > 50);
+        });
+    </script>
+</body>
+</html>

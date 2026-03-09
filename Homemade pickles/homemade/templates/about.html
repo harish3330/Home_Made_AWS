@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Spice & Soul</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0F0A06; color: #F5E6D3; }
+        .nav {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 18px 50px; background: rgba(15,10,6,0.85); backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(212,165,116,0.1);
+        }
+        .nav-brand { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: #D4A574; letter-spacing: 2px; text-decoration: none; }
+        .nav-links { display: flex; gap: 8px; align-items: center; list-style: none; }
+        .nav-links a { color: rgba(245,230,211,0.7); text-decoration: none; padding: 8px 16px; font-size: 0.9rem; font-weight: 500; border-radius: 8px; transition: all 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #D4A574; background: rgba(212,165,116,0.08); }
+        .nav-user .logout-btn { color: #D4A574; text-decoration: none; font-size: 0.85rem; padding: 6px 16px; border: 1px solid rgba(212,165,116,0.3); border-radius: 20px; transition: all 0.3s; }
+
+        .hero-section {
+            padding: 140px 50px 80px; text-align: center;
+            background: radial-gradient(ellipse at top, rgba(212,165,116,0.06) 0%, transparent 60%);
+        }
+        .hero-section h1 {
+            font-family: 'DM Serif Display', serif; font-size: 3rem;
+            background: linear-gradient(135deg, #F5E6D3, #D4A574);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        .hero-section .subtitle {
+            color: rgba(245,230,211,0.45); font-size: 1.1rem; max-width: 550px;
+            margin: 0 auto; line-height: 1.7;
+        }
+
+        .story-section {
+            max-width: 900px; margin: 0 auto; padding: 60px 30px;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center;
+        }
+        .story-section .text h2 {
+            font-family: 'DM Serif Display', serif; color: #D4A574; font-size: 1.8rem; margin-bottom: 20px;
+        }
+        .story-section .text p {
+            color: rgba(245,230,211,0.55); font-size: 0.95rem; line-height: 1.8; margin-bottom: 15px;
+        }
+        .story-visual {
+            display: flex; align-items: center; justify-content: center;
+        }
+        .story-visual .badge {
+            width: 220px; height: 220px; border-radius: 50%;
+            border: 2px solid rgba(212,165,116,0.2);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center;
+        }
+        .badge .number { font-family: 'DM Serif Display', serif; font-size: 3rem; color: #D4A574; }
+        .badge .label { color: rgba(245,230,211,0.4); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; }
+
+        .values-section {
+            max-width: 900px; margin: 40px auto; padding: 0 30px;
+        }
+        .values-section h2 {
+            font-family: 'DM Serif Display', serif; color: #D4A574; font-size: 1.8rem;
+            text-align: center; margin-bottom: 40px;
+        }
+        .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+        .value-card {
+            padding: 30px; background: rgba(245,230,211,0.03);
+            border: 1px solid rgba(212,165,116,0.1); border-radius: 16px;
+            text-align: center; transition: all 0.3s;
+        }
+        .value-card:hover { border-color: rgba(212,165,116,0.25); transform: translateY(-4px); }
+        .value-card .icon { font-size: 2rem; margin-bottom: 15px; }
+        .value-card h4 { font-family: 'DM Serif Display', serif; color: #F5E6D3; font-size: 1.1rem; margin-bottom: 10px; }
+        .value-card p { color: rgba(245,230,211,0.4); font-size: 0.85rem; line-height: 1.6; }
+
+        footer { margin-top: 80px; padding: 40px 20px; text-align: center; border-top: 1px solid rgba(212,165,116,0.1); }
+        footer .footer-brand { font-family: 'DM Serif Display', serif; color: #D4A574; font-size: 1.3rem; margin-bottom: 10px; }
+        footer p { color: rgba(245,230,211,0.3); font-size: 0.85rem; }
+
+        @media (max-width: 768px) {
+            .story-section { grid-template-columns: 1fr; }
+            .values-grid { grid-template-columns: 1fr; }
+            .nav { padding: 15px 20px; }
+            .hero-section { padding: 120px 20px 60px; }
+            .hero-section h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <a href="{{ url_for('home') }}" class="nav-brand">Spice & Soul</a>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('veg_pickles') }}">Veg Pickles</a></li>
+            <li><a href="{{ url_for('non_veg_pickles') }}">Non-Veg</a></li>
+            <li><a href="{{ url_for('snacks') }}">Snacks</a></li>
+            <li><a href="{{ url_for('about') }}" class="active">About</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact</a></li>
+        </ul>
+        <div class="nav-user">
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <h1>Our Story</h1>
+        <p class="subtitle">Bringing you the authentic taste of traditional homemade pickles and snacks, handcrafted with recipes passed down through generations.</p>
+    </section>
+
+    <section class="story-section">
+        <div class="text">
+            <h2>Where It All Began</h2>
+            <p>Spice & Soul was born from a simple belief — that the flavors of home should never be lost. Our journey started in a small kitchen with time-honored family recipes, grinding whole spices by hand and preserving vegetables the way our grandmothers did.</p>
+            <p>Today we bring those very same flavors to your doorstep — no shortcuts, no compromises. Every jar is a labor of love, made in small batches to ensure the taste stays authentic.</p>
+        </div>
+        <div class="story-visual">
+            <div class="badge">
+                <div class="number">25+</div>
+                <div class="label">Years of<br>Tradition</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="values-section">
+        <h2>What We Stand For</h2>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="icon">🌿</div>
+                <h4>Pure Ingredients</h4>
+                <p>We source the freshest produce and the finest whole spices — never using artificial preservatives or colors.</p>
+            </div>
+            <div class="value-card">
+                <div class="icon">🏺</div>
+                <h4>Traditional Methods</h4>
+                <p>Sun-dried, stone-ground, and slow-cured — we follow the same processes our ancestors perfected.</p>
+            </div>
+            <div class="value-card">
+                <div class="icon">💛</div>
+                <h4>Made with Love</h4>
+                <p>Every batch is small, every jar is handcrafted. We put care and soul into each product we create.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-brand">Spice & Soul</div>
+        <p>&copy; 2026 Spice & Soul. Preserving Traditions, Crafted with Love.</p>
+    </footer>
+</body>
+</html>
